@@ -232,3 +232,12 @@ function checkout() {
   window.open(`https://wa.me/201061864303?text=${msg}`, '_blank');
 }
 
+const pageBackgroundVideo = document.getElementById('pageBackgroundVideo');
+if (pageBackgroundVideo) {
+  pageBackgroundVideo.muted = true;
+  pageBackgroundVideo.play().catch(() => {});
+  pageBackgroundVideo.addEventListener('loadeddata', () => {
+    pageBackgroundVideo.classList.remove('is-hidden');
+  });
+}
+
